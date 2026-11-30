@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { expect, test } from '@playwright/test';
 
 const productName = 'Combination Pliers';
@@ -43,9 +44,31 @@ test('Add one product to an empty basket', async ({ page }) => {
   await expect(row.getByRole('spinbutton')).toHaveValue('1');
 });
 
-test('Reject sign-in with an incorrect password', async ({ page }) => {
+test('Reject sign-in with an incorrect password', async ({ page, request }) => {
+  // Failed sign-ins affect server-side account state, so each attempt needs its own customer.
+  const email = `playwright-${randomUUID()}@example.com`;
+  const registration = await request.post('https://api.practicesoftwaretesting.com/users/register', {
+    data: {
+      first_name: 'Playwright',
+      last_name: 'Customer',
+      email,
+      password: 'Toolshop-Test7!',
+      dob: '1990-01-01',
+      phone: '2025550100',
+      address: {
+        street: 'Example Street',
+        house_number: '1',
+        city: 'Washington',
+        state: 'DC',
+        country: 'US',
+        postal_code: '20001',
+      },
+    },
+  });
+  expect(registration.status(), 'Toolshop should register a fresh test customer').toBe(201);
+
   await page.getByTestId('nav-sign-in').click();
-  await page.getByTestId('email').fill('customer@practicesoftwaretesting.com');
+  await page.getByTestId('email').fill(email);
   await page.getByTestId('password').fill('incorrect-password');
   await page.getByTestId('login-submit').click();
 
