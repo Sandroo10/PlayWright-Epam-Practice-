@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "install:browsers": "playwright install chrome firefox webkit",
+    "pretest": "bddgen",
     "test": "playwright test",
     "report": "playwright show-report"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1"
+    "@playwright/test": "1.65.1",
+    "playwright-bdd": "9.2.1"
   }
 }

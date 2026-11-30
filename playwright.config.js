@@ -1,4 +1,12 @@
 import { defineConfig, devices } from '@playwright/test';
+import { defineBddConfig } from 'playwright-bdd';
+
+const testDir = defineBddConfig({
+  features: 'module-2.feature',
+  steps: ['steps/**/*.steps.js', 'fixtures/toolshop.fixtures.js'],
+  tags: '@automated',
+  outputDir: '.features-gen',
+});
 
 const browserOptions = {
   baseURL: 'https://practicesoftwaretesting.com/',
@@ -8,7 +16,7 @@ const browserOptions = {
 };
 
 export default defineConfig({
-  testDir: './tests',
+  testDir,
   outputDir: './test-results',
   fullyParallel: true,
   workers: 2,
