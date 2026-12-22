@@ -1,0 +1,11 @@
+pipeline {
+    agent any
+    triggers { cron('H H/2 * * *') }
+    stages {
+        stage('Checkout') { steps { checkout scm } }
+        stage('Install') { steps { bat 'npm ci' } }
+        stage('Install browsers') { steps { bat 'npx playwright install chrome firefox webkit' } }
+        stage('UI tests') { steps { bat 'npm run test:ui' } }
+    }
+    post { always { archiveArtifacts artifacts: 'playwright-report/**', allowEmptyArchive: true } }
+}

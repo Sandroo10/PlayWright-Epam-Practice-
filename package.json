@@ -7,6 +7,8 @@
     "install:browsers": "playwright install chrome firefox webkit",
     "pretest": "bddgen",
     "test": "playwright test",
+    "test:ui": "npm run test",
+    "test:api": "playwright test --config=playwright.api.config.js",
     "report": "playwright show-report",
     "lint": "eslint .",
     "format:check": "prettier --check .",

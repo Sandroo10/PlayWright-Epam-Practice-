@@ -23,6 +23,12 @@ npm test -- --project=webkit
 
 The tests require access to the public Toolshop demo. Chrome uses the Google Chrome channel, Firefox uses Playwright's bundled browser, and the WebKit project exercises Safari's browser engine.
 
+## API tests and Jenkins
+
+Run the separate read-only API checks with `npm run test:api`. Their HTML report is written to `playwright-report-api/`; the API suite does not require a browser.
+
+For Jenkins on Windows, create two Pipeline jobs using **Pipeline script from SCM**, select Git, enter this repository URL and branch, and use `jenkins/Jenkinsfile.ui` and `jenkins/Jenkinsfile.api` as the respective script paths. Each job checks out the repository and runs on a hashed two-hour schedule. The UI job installs the required browsers. Node.js and Git must be available to the Jenkins service account. Run each job manually once to check the console output and archived reports before your mentor demo. Jenkins and the necessary plugins must be installed separately.
+
 ## Project files
 
 | File                            | Purpose                                                                                                                                                                                                                 |

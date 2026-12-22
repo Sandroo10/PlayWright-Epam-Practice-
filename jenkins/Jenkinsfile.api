@@ -1,0 +1,10 @@
+pipeline {
+    agent any
+    triggers { cron('H H/2 * * *') }
+    stages {
+        stage('Checkout') { steps { checkout scm } }
+        stage('Install') { steps { bat 'npm ci' } }
+        stage('API tests') { steps { bat 'npm run test:api' } }
+    }
+    post { always { archiveArtifacts artifacts: 'playwright-report-api/**', allowEmptyArchive: true } }
+}

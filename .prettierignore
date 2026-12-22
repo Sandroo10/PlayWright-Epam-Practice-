@@ -1,5 +1,6 @@
 node_modules/
 .features-gen/
 playwright-report/
+playwright-report-api/
 test-results/
 package-lock.json
