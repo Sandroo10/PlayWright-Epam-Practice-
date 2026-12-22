@@ -7,10 +7,17 @@
     "install:browsers": "playwright install chrome firefox webkit",
     "pretest": "bddgen",
     "test": "playwright test",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "format": "prettier --write ."
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "1.65.1",
+    "eslint": "^10.0.1",
+    "globals": "^17.11.0",
+    "prettier": "^3.9.0",
     "playwright-bdd": "9.2.1"
   }
 }

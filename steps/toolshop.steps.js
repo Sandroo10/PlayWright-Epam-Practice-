@@ -28,9 +28,12 @@ When('a shopper opens the product details for {string}', async ({ catalogPage },
   await catalogPage.openProduct(productName);
 });
 
-Then('the details identify the product as {string}', async ({ productDetailsPage }, productName) => {
-  await expect(productDetailsPage.heading(productName)).toBeVisible();
-});
+Then(
+  'the details identify the product as {string}',
+  async ({ productDetailsPage }, productName) => {
+    await expect(productDetailsPage.heading(productName)).toBeVisible();
+  },
+);
 
 Then('the details show its price and description', async ({ productDetailsPage }) => {
   await expect(productDetailsPage.price).toBeVisible();
@@ -42,11 +45,14 @@ Given('a shopper has an empty basket', async ({ catalogPage, basketPage }) => {
   await expect(basketPage.indicator).toBeHidden();
 });
 
-Given('{string} is available to add to the basket', async ({ catalogPage, productDetailsPage }, productName) => {
-  await catalogPage.search(productName);
-  await catalogPage.openProduct(productName);
-  await expect(productDetailsPage.addToBasketButton).toBeEnabled();
-});
+Given(
+  '{string} is available to add to the basket',
+  async ({ catalogPage, productDetailsPage }, productName) => {
+    await catalogPage.search(productName);
+    await catalogPage.openProduct(productName);
+    await expect(productDetailsPage.addToBasketButton).toBeEnabled();
+  },
+);
 
 When('the shopper adds one {string} to the basket', async ({ productDetailsPage }, productName) => {
   await expect(productDetailsPage.heading(productName)).toBeVisible();
@@ -63,16 +69,22 @@ Then('the basket lists {string} with a quantity of one', async ({ basketPage }, 
   await expect(basketPage.quantityFor(productName)).toHaveValue('1');
 });
 
-Given('a registered customer is signed out', async ({ catalogPage, signInPage, registeredCustomer }) => {
-  expect(registeredCustomer.email).toBeTruthy();
-  await catalogPage.open();
-  await expect(signInPage.link).toBeVisible();
-});
+Given(
+  'a registered customer is signed out',
+  async ({ catalogPage, signInPage, registeredCustomer }) => {
+    expect(registeredCustomer.email).toBeTruthy();
+    await catalogPage.open();
+    await expect(signInPage.link).toBeVisible();
+  },
+);
 
-When('the customer attempts to sign in with their registered email and an incorrect password', async ({ signInPage, registeredCustomer }) => {
-  await signInPage.openFromNavigation();
-  await signInPage.signIn(registeredCustomer.email, incorrectPassword);
-});
+When(
+  'the customer attempts to sign in with their registered email and an incorrect password',
+  async ({ signInPage, registeredCustomer }) => {
+    await signInPage.openFromNavigation();
+    await signInPage.signIn(registeredCustomer.email, incorrectPassword);
+  },
+);
 
 Then('the shop reports that the email or password is invalid', async ({ signInPage }) => {
   await expect(signInPage.invalidCredentialsMessage).toBeVisible();

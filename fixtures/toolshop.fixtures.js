@@ -21,9 +21,12 @@ export const test = base.extend({
   },
   registeredCustomer: async ({ request }, use) => {
     const data = createCustomerData();
-    const registration = await request.post('https://api.practicesoftwaretesting.com/users/register', {
-      data,
-    });
+    const registration = await request.post(
+      'https://api.practicesoftwaretesting.com/users/register',
+      {
+        data,
+      },
+    );
     expect(registration.status(), 'Toolshop should register a fresh test customer').toBe(201);
     await use({ email: data.email });
   },
